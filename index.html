@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avon | Consultora Adriana</title><!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet"><!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script><!-- Elements SDK -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'rosa-principal': '#D81B60',
+            'rosa-claro': '#FCE4EC',
+            'fundo-claro': '#FFF8FA',
+            'texto-principal': '#1C1C1C',
+            'texto-secundario': '#4A4A4A',
+            'verde-whatsapp': '#25D366',
+          },
+          fontFamily: {
+            'poppins': ['Poppins', 'sans-serif'],
+            'inter': ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ========================================
+       ESTILOS BASE E RESET
+    ======================================== */
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFF8FA;
+      color: #1C1C1C;
+      overflow-x: hidden;
+    }
+    
+    /* ========================================
+       ANIMAÇÕES
+    ======================================== */
+    
+    /* Animação de pulso para botão WhatsApp fixo */
+    @keyframes pulse-whatsapp {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+      }
+    }
+    
+    .whatsapp-pulse {
+      animation: pulse-whatsapp 2s ease-in-out infinite;
+    }
+    
+    /* Animação de fade in */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    /* ========================================
+       COMPONENTES INTERATIVOS
+    ======================================== */
+    
+    /* Efeito de toque nos cards */
+    .touch-scale {
+      transition: transform 0.15s ease;
+    }
+    
+    .touch-scale:active {
+      transform: scale(0.98);
+    }
+    
+    /* Scroll horizontal sem scrollbar */
+    .scroll-hide::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .scroll-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    
+    /* ========================================
+       GRADIENTES PERSONALIZADOS
+    ======================================== */
+    
+    .hero-gradient {
+      background: linear-gradient(180deg, #FFF6FA 0%, #FCE4EC 100%);
+    }
+    
+    .cta-gradient {
+      background: linear-gradient(180deg, #FCE4EC 0%, #FFFFFF 100%);
+    }
+    
+    /* ========================================
+       BADGES E ELEMENTOS ESPECIAIS
+    ======================================== */
+    
+    .badge-oferta {
+      background: linear-gradient(135deg, #D81B60 0%, #E91E63 100%);
+    }
+    
+    /* ========================================
+       NAVEGAÇÃO E TABS
+    ======================================== */
+    
+    .nav-tab.active {
+      background-color: #D81B60;
+      color: white;
+    }
+    
+    /* ========================================
+       RESPONSIVIDADE
+    ======================================== */
+    
+    @media (min-width: 640px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full"><!-- ========================================
+       CONTAINER PRINCIPAL
+  ======================================== -->
+  <div id="app-container" class="min-h-full w-full overflow-auto"><!-- ========================================
+         PÁGINA INICIAL (HOME)
+    ======================================== -->
+   <div id="page-home" class="page-content"><!-- ========================================
+           1️⃣ HERO SECTION
+           Objetivo: Impacto imediato e conversão
+      ======================================== -->
+    <section class="hero-gradient px-5 pt-8 pb-10">
+     <div class="max-w-md mx-auto text-center fade-in-up"><!-- Logo/Badge da marca -->
+      <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm mb-6"><span class="text-rosa-principal text-lg">💄</span> <span class="font-poppins font-semibold text-rosa-principal text-sm">Consultora Avon</span>
+      </div><!-- Headline Principal -->
+      <h1 id="hero-headline" class="font-poppins font-bold text-2xl leading-tight text-texto-principal mb-4">Beleza, Promoções e Entrega Rápida em Um Só Lugar</h1><!-- Subheadline -->
+      <p class="font-inter text-texto-secundario text-base mb-6 leading-relaxed">Peça seus produtos favoritos da Avon com atendimento personalizado e receba em casa! 💖</p><!-- Botões de Ação -->
+      <div class="flex flex-col gap-3 mb-8"><!-- Botão Principal WhatsApp --> <a href="https://wa.me/5511913420686?text=Olá! Vim pelo site e gostaria de fazer um pedido &#xFE0F" target="_blank" rel="noopener noreferrer" class="touch-scale inline-flex items-center justify-center gap-2 bg-rosa-principal hover:bg-pink-700 text-white font-poppins font-semibold text-base py-4 px-6 rounded-full shadow-lg transition-all">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg> PEDIR PELO WHATSAPP </a> <!-- Botão Secundário --> <button onclick="showProductsPage()" class="touch-scale inline-flex items-center justify-center gap-2 bg-transparent border-2 border-rosa-principal text-rosa-principal font-poppins font-semibold text-base py-3 px-6 rounded-full transition-all hover:bg-rosa-claro">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg> VER PRODUTOS </button>
+      </div><!-- Imagem Destaque -->
+      <div class="relative">
+       <div class="bg-white rounded-3xl shadow-xl p-4 mx-auto max-w-xs">
+        <div class="h-56 bg-gradient-to-br from-rosa-claro to-pink-100 rounded-2xl flex items-center justify-center overflow-hidden"><!-- Ilustração de produtos -->
+         <div class="text-center">
+          <div class="text-6xl mb-2">
+           💄✨💅
+          </div>
+          <p class="text-rosa-principal font-poppins font-semibold text-sm">Produtos Avon</p>
+         </div>
+        </div>
+       </div><!-- Badge flutuante -->
+       <div class="absolute -top-2 -right-2 bg-verde-whatsapp text-white text-xs font-poppins font-bold px-3 py-1 rounded-full shadow-lg">
+        FRETE GRÁTIS*
+       </div>
+      </div>
+     </div>
+    </section><!-- ========================================
+           2️⃣ CATEGORIAS
+           Objetivo: Facilitar navegação
+      ======================================== -->
+    <section class="bg-rosa-claro py-8">
+     <div class="max-w-md mx-auto"><!-- Título da Seção -->
+      <h2 class="font-poppins font-bold text-xl text-texto-principal text-center mb-6 px-5">Categorias</h2><!-- Scroll Horizontal de Categorias -->
+      <div class="flex gap-4 overflow-x-auto scroll-hide px-5 pb-2"><!-- Card Categoria: Maquiagem --> <button onclick="filterByCategory('maquiagem')" class="touch-scale flex-shrink-0 w-32 bg-white rounded-2xl p-4 shadow-sm text-center transition-all hover:shadow-md">
+        <div class="w-16 h-16 bg-gradient-to-br from-pink-100 to-rosa-claro rounded-full flex items-center justify-center mx-auto mb-3"><span class="text-2xl">💄</span>
+        </div><span class="font-inter font-medium text-texto-principal text-sm">Maquiagem</span> </button> <!-- Card Categoria: Perfumes --> <button onclick="filterByCategory('perfumes')" class="touch-scale flex-shrink-0 w-32 bg-white rounded-2xl p-4 shadow-sm text-center transition-all hover:shadow-md">
+        <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-purple-50 rounded-full flex items-center justify-center mx-auto mb-3"><span class="text-2xl">🌸</span>
+        </div><span class="font-inter font-medium text-texto-principal text-sm">Perfumes</span> </button> <!-- Card Categoria: Skincare --> <button onclick="filterByCategory('skincare')" class="touch-scale flex-shrink-0 w-32 bg-white rounded-2xl p-4 shadow-sm text-center transition-all hover:shadow-md">
+        <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-50 rounded-full flex items-center justify-center mx-auto mb-3"><span class="text-2xl">✨</span>
+        </div><span class="font-inter font-medium text-texto-principal text-sm">Skincare</span> </button> <!-- Card Categoria: Cabelos --> <button onclick="filterByCategory('cabelos')" class="touch-scale flex-shrink-0 w-32 bg-white rounded-2xl p-4 shadow-sm text-center transition-all hover:shadow-md">
+        <div class="w-16 h-16 bg-gradient-to-br from-amber-100 to-amber-50 rounded-full flex items-center justify-center mx-auto mb-3"><span class="text-2xl">💇‍♀️</span>
+        </div><span class="font-inter font-medium text-texto-principal text-sm">Cabelos</span> </button> <!-- Card Categoria: Corpo & Banho --> <button onclick="filterByCategory('corpo')" class="touch-scale flex-shrink-0 w-32 bg-white rounded-2xl p-4 shadow-sm text-center transition-all hover:shadow-md">
+        <div class="w-16 h-16 bg-gradient-to-br from-green-100 to-green-50 rounded-full flex items-center justify-center mx-auto mb-3"><span class="text-2xl">🛁</span>
+        </div><span class="font-inter font-medium text-texto-principal text-sm">Corpo &amp; Banho</span> </button> <!-- Card Categoria: Promoções --> <button onclick="filterByCategory('promocao')" class="touch-scale flex-shrink-0 w-32 bg-white rounded-2xl p-4 shadow-sm text-center transition-all hover:shadow-md border-2 border-rosa-principal">
+        <div class="w-16 h-16 bg-gradient-to-br from-rosa-claro to-pink-200 rounded-full flex items-center justify-center mx-auto mb-3"><span class="text-2xl">🔥</span>
+        </div><span class="font-inter font-semibold text-rosa-principal text-sm">Promoções</span> </button>
+      </div>
+     </div>
+    </section><!-- ========================================
+           3️⃣ LANÇAMENTOS & OFERTAS
+           Objetivo: Conversão direta
+      ======================================== -->
+    <section class="bg-fundo-claro py-10 px-5">
+     <div class="max-w-md mx-auto"><!-- Título da Seção -->
+      <div class="text-center mb-8">
+       <h2 class="font-poppins font-bold text-xl text-texto-principal mb-2">🌟 Lançamentos &amp; Ofertas</h2>
+       <p class="font-inter text-texto-secundario text-sm">Os produtos mais desejados do momento</p>
+      </div><!-- Lista de Produtos em Destaque -->
+      <div class="flex flex-col gap-5"><!-- Produto 1: Batom Ultra Matte -->
+       <div class="touch-scale bg-white rounded-2xl shadow-md overflow-hidden">
+        <div class="relative">
+         <div class="h-48 bg-gradient-to-br from-pink-50 to-rosa-claro flex items-center justify-center"><span class="text-7xl">💄</span>
+         </div><!-- Badge Oferta --> <span class="absolute top-3 left-3 badge-oferta text-white text-xs font-poppins font-bold px-3 py-1 rounded-full"> OFERTA </span>
+        </div>
+        <div class="p-5">
+         <h3 class="font-poppins font-semibold text-texto-principal text-lg mb-1">Batom Ultra Matte</h3>
+         <p class="font-inter text-texto-secundario text-sm mb-3">Cor intensa e longa duração</p>
+         <div class="flex items-center gap-2 mb-4"><span class="font-inter text-texto-secundario text-sm line-through">R$ 39,90</span> <span class="font-poppins font-bold text-rosa-principal text-xl">R$ 29,90</span>
+         </div><a href="https://wa.me/5511913420686?text=Olá! Tenho interesse no Batom Ultra Matte &#xFE0F" target="_blank" rel="noopener noreferrer" class="touch-scale w-full inline-flex items-center justify-center gap-2 bg-rosa-principal hover:bg-pink-700 text-white font-poppins font-semibold text-sm py-3 px-4 rounded-full transition-all">
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg> PEDIR PELO WHATSAPP </a>
+        </div>
+       </div><!-- Produto 2: Perfume Far Away -->
+       <div class="touch-scale bg-white rounded-2xl shadow-md overflow-hidden">
+        <div class="relative">
+         <div class="h-48 bg-gradient-to-br from-purple-50 to-purple-100 flex items-center justify-center"><span class="text-7xl">🌸</span>
+         </div><!-- Badge Lançamento --> <span class="absolute top-3 left-3 bg-purple-500 text-white text-xs font-poppins font-bold px-3 py-1 rounded-full"> LANÇAMENTO </span>
+        </div>
+        <div class="p-5">
+         <h3 class="font-poppins font-semibold text-texto-principal text-lg mb-1">Perfume Far Away</h3>
+         <p class="font-inter text-texto-secundario text-sm mb-3">Fragrância floral e marcante</p>
+         <div class="flex items-center gap-2 mb-4"><span class="font-poppins font-bold text-rosa-principal text-xl">R$ 119,90</span>
+         </div><a href="https://wa.me/5511913420686?text=Olá! Tenho interesse no Perfume Far Away &#xFE0F" target="_blank" rel="noopener noreferrer" class="touch-scale w-full inline-flex items-center justify-center gap-2 bg-rosa-principal hover:bg-pink-700 text-white font-poppins font-semibold text-sm py-3 px-4 rounded-full transition-all">
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg> PEDIR PELO WHATSAPP </a>
+        </div>
+       </div><!-- Produto 3: Creme Facial Renew -->
+       <div class="touch-scale bg-white rounded-2xl shadow-md overflow-hidden">
+        <div class="relative">
+         <div class="h-48 bg-gradient-to-br from-blue-50 to-cyan-100 flex items-center justify-center"><span class="text-7xl">✨</span>
+         </div><span class="absolute top-3 left-3 badge-oferta text-white text-xs font-poppins font-bold px-3 py-1 rounded-full"> -30% </span>
+        </div>
+        <div class="p-5">
+         <h3 class="font-poppins font-semibold text-texto-principal text-lg mb-1">Creme Facial Renew</h3>
+         <p class="font-inter text-texto-secundario text-sm mb-3">Anti-idade com vitamina C</p>
+         <div class="flex items-center gap-2 mb-4"><span class="font-inter text-texto-secundario text-sm line-through">R$ 89,90</span> <span class="font-poppins font-bold text-rosa-principal text-xl">R$ 62,90</span>
+         </div><a href="https://wa.me/5511913420686?text=Olá! Tenho interesse no Creme Facial Renew &#xFE0F" target="_blank" rel="noopener noreferrer" class="touch-scale w-full inline-flex items-center justify-center gap-2 bg-rosa-principal hover:bg-pink-700 text-white font-poppins font-semibold text-sm py-3 px-4 rounded-full transition-all">
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg> PEDIR PELO WHATSAPP </a>
+        </div>
+       </div><!-- Produto 4: Máscara Capilar -->
+       <div class="touch-scale bg-white rounded-2xl shadow-md overflow-hidden">
+        <div class="relative">
+         <div class="h-48 bg-gradient-to-br from-amber-50 to-yellow-100 flex items-center justify-center"><span class="text-7xl">💇‍♀️</span>
+         </div>
+        </div>
+        <div class="p-5">
+         <h3 class="font-poppins font-semibold text-texto-principal text-lg mb-1">Máscara Capilar Advance Techniques</h3>
+         <p class="font-inter text-texto-secundario text-sm mb-3">Hidratação profunda</p>
+         <div class="flex items-center gap-2 mb-4"><span class="font-poppins font-bold text-rosa-principal text-xl">R$ 34,90</span>
+         </div><a href="https://wa.me/5511913420686?text=Olá! Tenho interesse na Máscara Capilar Advance Techniques &#xFE0F" target="_blank" rel="noopener noreferrer" class="touch-scale w-full inline-flex items-center justify-center gap-2 bg-rosa-principal hover:bg-pink-700 text-white font-poppins font-semibold text-sm py-3 px-4 rounded-full transition-all">
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg> PEDIR PELO WHATSAPP </a>
+        </div>
+       </div>
+      </div><!-- Botão Ver Todos -->
+      <div class="text-center mt-8"><button onclick="showProductsPage()" class="touch-scale inline-flex items-center gap-2 text-rosa-principal font-poppins font-semibold text-base border-b-2 border-rosa-principal pb-1 hover:opacity-80 transition-all"> Ver todos os produtos 
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg></button>
+      </div>
+     </div>
+    </section><!-- ========================================
+           4️⃣ SOBRE A CONSULTORA
+           Objetivo: Gerar confiança
+      ======================================== -->
+    <section class="bg-white py-10 px-5">
+     <div class="max-w-md mx-auto"><!-- Foto e Nome -->
+      <div class="text-center mb-8">
+       <div class="w-40 h-40 mx-auto mb-4 rounded-full bg-gradient-to-br from-rosa-claro to-pink-200 flex items-center justify-center shadow-lg border-4 border-white"><span class="text-6xl">👩‍💼</span>
+       </div>
+       <h2 id="consultant-name-display" class="font-poppins font-bold text-2xl text-texto-principal mb-2">Olá, eu sou a Adriana 💖</h2>
+       <p class="font-inter text-texto-secundario text-base leading-relaxed max-w-xs mx-auto">Consultora Avon há mais de 5 anos, apaixonada por beleza e dedicada a oferecer o melhor atendimento para você!</p>
+      </div><!-- Cards de Diferenciais -->
+      <div class="grid grid-cols-1 gap-4"><!-- Diferencial 1 -->
+       <div class="touch-scale bg-fundo-claro rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-14 h-14 bg-rosa-claro rounded-full flex items-center justify-center flex-shrink-0"><span class="text-2xl">💬</span>
+        </div>
+        <div>
+         <h3 class="font-poppins font-semibold text-texto-principal text-base mb-1">Atendimento Personalizado</h3>
+         <p class="font-inter text-texto-secundario text-sm">Te ajudo a escolher os produtos ideais para você</p>
+        </div>
+       </div><!-- Diferencial 2 -->
+       <div class="touch-scale bg-fundo-claro rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-14 h-14 bg-rosa-claro rounded-full flex items-center justify-center flex-shrink-0"><span class="text-2xl">✅</span>
+        </div>
+        <div>
+         <h3 class="font-poppins font-semibold text-texto-principal text-base mb-1">Produtos 100% Originais</h3>
+         <p class="font-inter text-texto-secundario text-sm">Garantia de qualidade Avon em todos os produtos</p>
+        </div>
+       </div><!-- Diferencial 3 -->
+       <div class="touch-scale bg-fundo-claro rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-14 h-14 bg-rosa-claro rounded-full flex items-center justify-center flex-shrink-0"><span class="text-2xl">🚀</span>
+        </div>
+        <div>
+         <h3 class="font-poppins font-semibold text-texto-principal text-base mb-1">Entrega Rápida</h3>
+         <p class="font-inter text-texto-secundario text-sm">Receba seus produtos rapidinho na sua casa</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- ========================================
+           5️⃣ CTA FINAL
+           Objetivo: Conversão forte
+      ======================================== -->
+    <section class="cta-gradient py-12 px-5">
+     <div class="max-w-md mx-auto text-center">
+      <div class="mb-6"><span class="text-5xl">💖✨</span>
+      </div>
+      <h2 class="font-poppins font-bold text-2xl text-texto-principal mb-4 leading-tight">Pronta para realçar ainda mais sua beleza?</h2>
+      <p class="font-inter text-texto-secundario text-base mb-8 leading-relaxed">Estou aqui para te ajudar a encontrar os produtos perfeitos! Chama no WhatsApp que te atendo com todo carinho 💕</p><!-- Botão WhatsApp Grande --> <a href="https://wa.me/5511913420686?text=Olá! Gostaria de saber mais sobre os produtos Avon &#xFE0F" target="_blank" rel="noopener noreferrer" class="touch-scale inline-flex items-center justify-center gap-3 bg-verde-whatsapp hover:bg-green-600 text-white font-poppins font-bold text-lg py-4 px-8 rounded-full shadow-xl transition-all">
+       <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+       </svg> FALAR COM ADRIANA </a> <!-- Texto de Confiança -->
+      <p class="font-inter text-texto-secundario text-xs mt-6">🔒 Atendimento seguro e sem compromisso</p>
+     </div>
+    </section><!-- Footer -->
+    <footer class="bg-texto-principal py-6 px-5">
+     <div class="max-w-md mx-auto text-center">
+      <p class="font-inter text-white/80 text-sm mb-2">© 2024 Consultora Avon - Adriana</p>
+      <p class="font-inter text-white/60 text-xs">Revendedora autorizada | Todos os direitos reservados</p>
+     </div>
+    </footer>
+   </div><!-- ========================================
+         6️⃣ PÁGINA DE PRODUTOS (Mini E-commerce)
+    ======================================== -->
+   <div id="page-products" class="page-content hidden"><!-- Header Fixo -->
+    <header class="sticky top-0 z-40 bg-white shadow-sm">
+     <div class="px-4 py-3"><!-- Linha 1: Voltar e Título -->
+      <div class="flex items-center gap-3 mb-3"><button onclick="showHomePage()" class="touch-scale w-10 h-10 bg-rosa-claro rounded-full flex items-center justify-center">
+        <svg class="w-5 h-5 text-rosa-principal" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg></button>
+       <h1 class="font-poppins font-bold text-lg text-texto-principal">Produtos Avon</h1>
+      </div><!-- Barra de Busca -->
+      <div class="relative mb-3"><input type="text" id="search-input" placeholder="Buscar produtos..." class="w-full bg-fundo-claro rounded-full py-3 pl-12 pr-4 font-inter text-sm text-texto-principal placeholder-texto-secundario focus:outline-none focus:ring-2 focus:ring-rosa-principal" oninput="searchProducts()">
+       <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-texto-secundario" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+       </svg>
+      </div><!-- Filtros de Categoria -->
+      <div class="flex gap-2 overflow-x-auto scroll-hide pb-1"><button onclick="filterByCategory('todos')" class="nav-tab active flex-shrink-0 px-4 py-2 rounded-full text-sm font-inter font-medium bg-gray-100 text-texto-secundario transition-all" data-category="todos"> Todos </button> <button onclick="filterByCategory('maquiagem')" class="nav-tab flex-shrink-0 px-4 py-2 rounded-full text-sm font-inter font-medium bg-gray-100 text-texto-secundario transition-all" data-category="maquiagem"> Maquiagem </button> <button onclick="filterByCategory('perfumes')" class="nav-tab flex-shrink-0 px-4 py-2 rounded-full text-sm font-inter font-medium bg-gray-100 text-texto-secundario transition-all" data-category="perfumes"> Perfumes </button> <button onclick="filterByCategory('skincare')" class="nav-tab flex-shrink-0 px-4 py-2 rounded-full text-sm font-inter font-medium bg-gray-100 text-texto-secundario transition-all" data-category="skincare"> Skincare </button> <button onclick="filterByCategory('cabelos')" class="nav-tab flex-shrink-0 px-4 py-2 rounded-full text-sm font-inter font-medium bg-gray-100 text-texto-secundario transition-all" data-category="cabelos"> Cabelos </button> <button onclick="filterByCategory('corpo')" class="nav-tab flex-shrink-0 px-4 py-2 rounded-full text-sm font-inter font-medium bg-gray-100 text-texto-secundario transition-all" data-category="corpo"> Corpo </button> <button onclick="filterByCategory('promocao')" class="nav-tab flex-shrink-0 px-4 py-2 rounded-full text-sm font-inter font-medium bg-gray-100 text-texto-secundario transition-all" data-category="promocao"> 🔥 Promoções </button>
+      </div>
+     </div>
+    </header><!-- Grid de Produtos -->
+    <main class="px-4 py-6 bg-fundo-claro min-h-screen pb-24">
+     <div id="products-grid" class="grid grid-cols-2 gap-3"><!-- Produtos serão renderizados aqui via JavaScript -->
+     </div><!-- Mensagem quando não há resultados -->
+     <div id="no-results" class="hidden text-center py-12"><span class="text-4xl mb-4 block">🔍</span>
+      <p class="font-inter text-texto-secundario">Nenhum produto encontrado</p>
+     </div>
+    </main>
+   </div><!-- ========================================
+         7️⃣ BOTÃO WHATSAPP FIXO GLOBAL
+    ======================================== --> <a href="https://wa.me/5511913420686?text=Olá! Vim pelo site e gostaria de mais informações &#xFE0F" target="_blank" rel="noopener noreferrer" class="whatsapp-pulse fixed bottom-5 right-5 z-50 w-14 h-14 bg-verde-whatsapp rounded-full flex items-center justify-center shadow-lg">
+    <svg class="w-7 h-7 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg></a>
+  </div><!-- ========================================
+       JAVASCRIPT
+  ======================================== -->
+  <script>
+    // ========================================
+    // CONFIGURAÇÃO PADRÃO
+    // ========================================
+    const defaultConfig = {
+      consultant_name: 'Adriana',
+      hero_headline: 'Beleza, Promoções e Entrega Rápida em Um Só Lugar',
+      whatsapp_number: '5511913420686',
+      background_color: '#FFF8FA',
+      primary_color: '#D81B60',
+      text_color: '#1C1C1C',
+      secondary_color: '#FCE4EC',
+      accent_color: '#25D366'
+    };
+    
+    // ========================================
+    // CATÁLOGO DE PRODUTOS
+    // ========================================
+    const products = [
+      // Maquiagem
+      { id: 1, name: 'Batom Ultra Matte', category: 'maquiagem', price: 29.90, oldPrice: 39.90, emoji: '💄', promo: true },
+      { id: 2, name: 'Paleta de Sombras', category: 'maquiagem', price: 49.90, emoji: '🎨', promo: false },
+      { id: 3, name: 'Máscara de Cílios', category: 'maquiagem', price: 34.90, emoji: '👁️', promo: false },
+      { id: 4, name: 'Base Líquida HD', category: 'maquiagem', price: 44.90, oldPrice: 59.90, emoji: '✨', promo: true },
+      { id: 5, name: 'Blush Compacto', category: 'maquiagem', price: 24.90, emoji: '🌸', promo: false },
+      
+      // Perfumes
+      { id: 6, name: 'Perfume Far Away', category: 'perfumes', price: 119.90, emoji: '🌸', promo: false },
+      { id: 7, name: 'Perfume Attraction', category: 'perfumes', price: 99.90, oldPrice: 129.90, emoji: '💫', promo: true },
+      { id: 8, name: 'Perfume Luck', category: 'perfumes', price: 89.90, emoji: '🍀', promo: false },
+      { id: 9, name: 'Colônia Bela', category: 'perfumes', price: 69.90, emoji: '🌺', promo: false },
+      
+      // Skincare
+      { id: 10, name: 'Creme Facial Renew', category: 'skincare', price: 62.90, oldPrice: 89.90, emoji: '✨', promo: true },
+      { id: 11, name: 'Sérum Vitamina C', category: 'skincare', price: 79.90, emoji: '🍊', promo: false },
+      { id: 12, name: 'Hidratante Noturno', category: 'skincare', price: 54.90, emoji: '🌙', promo: false },
+      { id: 13, name: 'Protetor Solar', category: 'skincare', price: 39.90, emoji: '☀️', promo: false },
+      
+      // Cabelos
+      { id: 14, name: 'Máscara Advance Techniques', category: 'cabelos', price: 34.90, emoji: '💇‍♀️', promo: false },
+      { id: 15, name: 'Shampoo Reparador', category: 'cabelos', price: 24.90, emoji: '🧴', promo: false },
+      { id: 16, name: 'Óleo Capilar', category: 'cabelos', price: 29.90, oldPrice: 39.90, emoji: '💧', promo: true },
+      { id: 17, name: 'Leave-in Protetor', category: 'cabelos', price: 27.90, emoji: '✨', promo: false },
+      
+      // Corpo & Banho
+      { id: 18, name: 'Creme Hidratante', category: 'corpo', price: 29.90, emoji: '🧴', promo: false },
+      { id: 19, name: 'Body Splash', category: 'corpo', price: 34.90, emoji: '💦', promo: false },
+      { id: 20, name: 'Sabonete Líquido', category: 'corpo', price: 19.90, oldPrice: 24.90, emoji: '🛁', promo: true },
+      { id: 21, name: 'Desodorante Roll-on', category: 'corpo', price: 14.90, emoji: '🌿', promo: false }
+    ];
+    
+    let currentCategory = 'todos';
+    let searchTerm = '';
+    
+    // ========================================
+    // NAVEGAÇÃO ENTRE PÁGINAS
+    // ========================================
+    function showHomePage() {
+      document.getElementById('page-home').classList.remove('hidden');
+      document.getElementById('page-products').classList.add('hidden');
+      window.scrollTo(0, 0);
+    }
+    
+    function showProductsPage() {
+      document.getElementById('page-home').classList.add('hidden');
+      document.getElementById('page-products').classList.remove('hidden');
+      window.scrollTo(0, 0);
+      renderProducts();
+    }
+    
+    // ========================================
+    // FILTRO E BUSCA DE PRODUTOS
+    // ========================================
+    function filterByCategory(category) {
+      currentCategory = category;
+      
+      // Atualizar tabs ativas
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.remove('active');
+        if (tab.dataset.category === category) {
+          tab.classList.add('active');
+        }
+      });
+      
+      // Se estiver na home, ir para produtos
+      if (!document.getElementById('page-products').classList.contains('hidden') === false) {
+        showProductsPage();
+      }
+      
+      renderProducts();
+    }
+    
+    function searchProducts() {
+      searchTerm = document.getElementById('search-input').value.toLowerCase();
+      renderProducts();
+    }
+    
+    // ========================================
+    // RENDERIZAÇÃO DE PRODUTOS
+    // ========================================
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const noResults = document.getElementById('no-results');
+      
+      let filteredProducts = products;
+      
+      // Filtrar por categoria
+      if (currentCategory !== 'todos') {
+        if (currentCategory === 'promocao') {
+          filteredProducts = filteredProducts.filter(p => p.promo);
+        } else {
+          filteredProducts = filteredProducts.filter(p => p.category === currentCategory);
+        }
+      }
+      
+      // Filtrar por busca
+      if (searchTerm) {
+        filteredProducts = filteredProducts.filter(p => 
+          p.name.toLowerCase().includes(searchTerm)
+        );
+      }
+      
+      // Mostrar/ocultar mensagem de sem resultados
+      if (filteredProducts.length === 0) {
+        grid.classList.add('hidden');
+        noResults.classList.remove('hidden');
+        return;
+      } else {
+        grid.classList.remove('hidden');
+        noResults.classList.add('hidden');
+      }
+      
+      // Renderizar produtos
+      grid.innerHTML = filteredProducts.map(product => `
+        <div class="touch-scale bg-white rounded-2xl shadow-sm overflow-hidden">
+          <div class="relative">
+            <div class="h-32 bg-gradient-to-br from-rosa-claro to-pink-100 flex items-center justify-center">
+              <span class="text-5xl">${product.emoji}</span>
+            </div>
+            ${product.promo ? `
+              <span class="absolute top-2 left-2 bg-rosa-principal text-white text-xs font-poppins font-bold px-2 py-1 rounded-full">
+                OFERTA
+              </span>
+            ` : ''}
+          </div>
+          <div class="p-3">
+            <h3 class="font-poppins font-semibold text-texto-principal text-sm mb-1 line-clamp-2">
+              ${product.name}
+            </h3>
+            <div class="flex items-center gap-1 mb-3">
+              ${product.oldPrice ? `
+                <span class="font-inter text-texto-secundario text-xs line-through">R$ ${product.oldPrice.toFixed(2).replace('.', ',')}</span>
+              ` : ''}
+              <span class="font-poppins font-bold text-rosa-principal text-base">R$ ${product.price.toFixed(2).replace('.', ',')}</span>
+            </div>
+            <a href="https://wa.me/5511913420686?text=Olá! Tenho interesse no produto: ${encodeURIComponent(product.name)} ${product.emoji}" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="touch-scale w-full inline-flex items-center justify-center gap-1 bg-rosa-principal hover:bg-pink-700 text-white font-poppins font-semibold text-xs py-2 px-3 rounded-full transition-all">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              COMPRAR
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    // ========================================
+    // ELEMENTS SDK - CONFIGURAÇÃO
+    // ========================================
+    async function onConfigChange(config) {
+      // Atualizar headline do hero
+      const heroHeadline = document.getElementById('hero-headline');
+      if (heroHeadline) {
+        heroHeadline.textContent = config.hero_headline || defaultConfig.hero_headline;
+      }
+      
+      // Atualizar nome da consultora
+      const consultantName = document.getElementById('consultant-name-display');
+      if (consultantName) {
+        const name = config.consultant_name || defaultConfig.consultant_name;
+        consultantName.textContent = `Olá, eu sou a ${name} 💖`;
+      }
+      
+      // Atualizar cores
+      document.documentElement.style.setProperty('--rosa-principal', config.primary_color || defaultConfig.primary_color);
+      document.documentElement.style.setProperty('--fundo-claro', config.background_color || defaultConfig.background_color);
+    }
+    
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['consultant_name', config.consultant_name || defaultConfig.consultant_name],
+        ['hero_headline', config.hero_headline || defaultConfig.hero_headline],
+        ['whatsapp_number', config.whatsapp_number || defaultConfig.whatsapp_number]
+      ]);
+    }
+    
+    // ========================================
+    // INICIALIZAÇÃO
+    // ========================================
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d40c53ff428f1b5',t:'MTc3MjEyMjgzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
